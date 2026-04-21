@@ -1,0 +1,384 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* CURI Brand Color Palette */
+    --curi-cream: #f7f2eb;
+    --curi-gold: #c98b2c;
+    --curi-steel: #5c707a;
+    --curi-warm: #bf5f49;
+    --curi-charcoal: #3f4d51;
+
+    /* Gold variants for accents */
+    --gold-900: #3d2a0a;
+    --gold-800: #5c3f10;
+    --gold-700: #7a5415;
+    --gold-600: #996a1b;
+    --gold-500: #c98b2c;
+    --gold-400: #d4a352;
+    --gold-300: #dfba78;
+    --gold-200: #ead19e;
+    --gold-100: #f5e8c4;
+
+    /* Steel Blue-Gray variants */
+    --steel-900: #1a2124;
+    --steel-800: #2a3539;
+    --steel-700: #3f4f55;
+    --steel-600: #5c707a;
+    --steel-500: #7a8a92;
+    --steel-400: #98a4aa;
+    --steel-300: #b6bec2;
+    --steel-200: #d4d8da;
+    --steel-100: #f2f3f4;
+
+    /* Warm Brown variants */
+    --warm-900: #3d1f16;
+    --warm-800: #5c2f21;
+    --warm-700: #7a3f2c;
+    --warm-600: #994f37;
+    --warm-500: #bf5f49;
+    --warm-400: #cc7f6d;
+    --warm-300: #d99f91;
+    --warm-200: #e6bfb5;
+    --warm-100: #f3dfd9;
+
+    /* Page background - Steel Blue-Gray as requested */
+    --page-bg: #5c707a;
+
+    /* shadcn/ui variable mapping */
+    --background: 200 14% 42%;
+    --foreground: 37 33% 95%;
+    --card: 200 14% 35%;
+    --card-foreground: 37 33% 95%;
+    --popover: 200 14% 35%;
+    --popover-foreground: 37 33% 95%;
+    --primary: 37 64% 49%;
+    --primary-foreground: 37 33% 95%;
+    --secondary: 200 14% 30%;
+    --secondary-foreground: 37 33% 95%;
+    --muted: 200 14% 50%;
+    --muted-foreground: 37 20% 85%;
+    --accent: 14 52% 52%;
+    --accent-foreground: 37 33% 95%;
+    --destructive: 14 52% 52%;
+    --destructive-foreground: 37 33% 95%;
+    --border: 200 14% 50%;
+    --input: 200 14% 50%;
+    --ring: 37 64% 49%;
+    --radius: 0.5rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--page-bg);
+    color: var(--curi-cream);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+  }
+
+  .font-serif {
+    font-family: 'Playfair Display', serif;
+  }
+
+  .font-sans {
+    font-family: 'Inter', sans-serif;
+  }
+}
+
+@layer components {
+  /* Button styles */
+  .btn-primary {
+    @apply px-8 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm;
+    background-color: var(--curi-gold);
+    color: var(--curi-cream);
+  }
+
+  .btn-primary:hover {
+    background-color: var(--gold-600);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(201, 139, 44, 0.3);
+  }
+
+  .btn-outline {
+    @apply px-8 py-3.5 text-sm font-medium tracking-wide transition-all duration-300 rounded-sm;
+    background-color: transparent;
+    color: var(--curi-cream);
+    border: 1px solid var(--curi-cream);
+  }
+
+  .btn-outline:hover {
+    background-color: var(--curi-cream);
+    color: var(--curi-charcoal);
+  }
+
+  /* Title with decorative bar */
+  .has-bar {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    gap: 1.5rem;
+  }
+
+  .has-bar::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 2px;
+    background-color: var(--curi-gold);
+  }
+
+  /* Fade-up animation */
+  .fade-up {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  }
+
+  .fade-up.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* Slide-in-left animation */
+  .slide-in-left {
+    opacity: 0;
+    transform: translateX(-40px);
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
+  }
+
+  .slide-in-left.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Slide-in-right animation */
+  .slide-in-right {
+    opacity: 0;
+    transform: translateX(40px);
+    transition: opacity 700ms ease-out, transform 700ms ease-out;
+  }
+
+  .slide-in-right.visible {
+    opacity: 1;
+    transform: translateX(0);
+  }
+
+  /* Scale-in animation */
+  .scale-in {
+    opacity: 0;
+    transform: scale(0.92);
+    transition: opacity 600ms ease-out, transform 600ms ease-out;
+  }
+
+  .scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+  }
+
+  /* Parallax container */
+  .parallax-bg {
+    will-change: transform;
+    transition: transform 0.1s linear;
+  }
+
+  /* Ken Burns effect */
+  @keyframes kenburns {
+    0% {
+      transform: scale(1) translate(0, 0);
+    }
+    50% {
+      transform: scale(1.08) translate(-1%, -1%);
+    }
+    100% {
+      transform: scale(1) translate(0, 0);
+    }
+  }
+
+  .kenburns {
+    animation: kenburns 12s ease-in-out infinite;
+  }
+
+  /* Hero background - subtle slow zoom breathe */
+  @keyframes hero-breathe {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.04);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  .hero-kenburns {
+    animation: hero-breathe 20s ease-in-out infinite;
+  }
+
+  /* Marquee animation */
+  @keyframes marquee {
+    0% {
+      transform: translateX(0);
+    }
+    100% {
+      transform: translateX(-50%);
+    }
+  }
+
+  .marquee {
+    animation: marquee 40s linear infinite;
+  }
+
+  /* Carousel animation */
+  .slide-active {
+    opacity: 1;
+    transform: scale(1);
+    transition: all 400ms ease-out;
+  }
+
+  .slide-inactive {
+    opacity: 0.4;
+    transform: scale(0.9);
+    transition: all 400ms ease-out;
+  }
+
+  /* Preloader animation */
+  @keyframes preloader-fade {
+    0% { opacity: 0; transform: translateY(10px); }
+    30% { opacity: 1; transform: translateY(0); }
+    70% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 0; transform: translateY(-10px); }
+  }
+
+  @keyframes preloader-line {
+    0% { width: 0; }
+    100% { width: 100%; }
+  }
+
+  .preloader-text {
+    animation: preloader-fade 2s ease-in-out forwards;
+  }
+
+  .preloader-line {
+    animation: preloader-line 2s ease-in-out forwards;
+  }
+
+  /* Glow effect for CURI */
+  .glow-gold {
+    box-shadow: 0 0 40px rgba(201, 139, 44, 0.4);
+  }
+
+  /* Glass morphism */
+  .glass {
+    background: rgba(247, 242, 235, 0.08);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(247, 242, 235, 0.1);
+  }
+
+  /* EYFS Tab Styles */
+  .eyfs-tab {
+    @apply px-4 py-3 text-sm font-medium transition-all duration-300 cursor-pointer whitespace-nowrap;
+    color: rgba(247, 242, 235, 0.6);
+    border-bottom: 2px solid transparent;
+  }
+
+  .eyfs-tab:hover {
+    color: var(--curi-cream);
+  }
+
+  .eyfs-tab.active {
+    color: var(--curi-gold);
+    border-bottom-color: var(--curi-gold);
+  }
+
+  /* Dashboard card */
+  .dashboard-card {
+    @apply p-6 rounded-sm;
+    background: rgba(63, 77, 81, 0.6);
+    border: 1px solid rgba(247, 242, 235, 0.1);
+  }
+
+  /* Progress bar */
+  .progress-bar {
+    @apply h-2 rounded-full overflow-hidden;
+    background: rgba(247, 242, 235, 0.1);
+  }
+
+  .progress-bar-fill {
+    @apply h-full rounded-full transition-all duration-1000;
+    background: var(--curi-gold);
+  }
+}
+
+@layer utilities {
+  /* Text gradient */
+  .text-gradient-gold {
+    background: linear-gradient(135deg, var(--gold-300), var(--gold-500));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Background overlays */
+  .bg-overlay-dark {
+    background: linear-gradient(to bottom, rgba(63, 77, 81, 0.7), rgba(63, 77, 81, 0.9));
+  }
+
+  .bg-overlay-light {
+    background: linear-gradient(to bottom, rgba(92, 112, 122, 0.5), rgba(92, 112, 122, 0.8));
+  }
+
+  .bg-overlay-hero {
+    background: linear-gradient(to right, rgba(63, 77, 81, 0.85) 0%, rgba(63, 77, 81, 0.4) 50%, rgba(63, 77, 81, 0.2) 100%);
+  }
+
+  /* Section padding */
+  .section-padding {
+    padding-top: 7.5rem;
+    padding-bottom: 7.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .section-padding {
+      padding-top: 4rem;
+      padding-bottom: 4rem;
+    }
+  }
+
+  /* Container */
+  .container-custom {
+    max-width: 1216px;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  @media (min-width: 768px) {
+    .container-custom {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
+  }
+}
